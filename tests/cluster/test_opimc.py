@@ -58,48 +58,48 @@ def test_invalid_params():
 
 
 @pytest.mark.parametrize("engine", ENGINES)
-@pytest.mark.parametrize("Xs", sample_data)
-def test_fit_predict(Xs, engine):
+def test_fit_predict(engine):
     n_clusters = 3
-    model = estimator(n_clusters=n_clusters, engine=engine, random_state=42)
-    n_samples = len(Xs[0])
-    labels = model.fit_predict(Xs)
-    assert_cluster_labels_in_range(labels, n_samples, model.n_clusters)
-    assert_embedding(model.embedding_, n_samples, model.n_clusters, check_finite=True)
+    for Xs in sample_data:
+        model = estimator(n_clusters=n_clusters, engine=engine, random_state=42)
+        n_samples = len(Xs[0])
+        labels = model.fit_predict(Xs)
+        assert_cluster_labels_in_range(labels, n_samples, model.n_clusters)
+        assert_embedding(model.embedding_, n_samples, model.n_clusters, check_finite=True)
 
 
 @pytest.mark.parametrize("engine", ENGINES)
-@pytest.mark.parametrize("Xs", sample_data)
-def test_missing_values_handling(Xs, engine):
+def test_missing_values_handling(engine):
     n_clusters = 2
-    model = estimator(n_clusters=n_clusters, engine=engine, random_state=42)
-    Xs = Amputer(p=0.3, random_state=42).fit_transform(Xs)
-    n_samples = len(Xs[0])
-    labels = model.fit_predict(Xs)
-    assert_cluster_labels_in_range(labels, n_samples, model.n_clusters)
-    assert_embedding(model.embedding_, n_samples, model.n_clusters, check_finite=True)
+    for Xs in sample_data:
+        model = estimator(n_clusters=n_clusters, engine=engine, random_state=42)
+        Xs = Amputer(p=0.3, random_state=42).fit_transform(Xs)
+        n_samples = len(Xs[0])
+        labels = model.fit_predict(Xs)
+        assert_cluster_labels_in_range(labels, n_samples, model.n_clusters)
+        assert_embedding(model.embedding_, n_samples, model.n_clusters, check_finite=True)
 
 
 @pytest.mark.parametrize("engine", ENGINES)
-@pytest.mark.parametrize("Xs", sample_data)
-def test_multibatch(Xs, engine):
+def test_multibatch(engine):
     n_clusters = 2
-    model = estimator(n_clusters=n_clusters, engine=engine, batch_size=3, random_state=42)
-    n_samples = len(Xs[0])
-    labels = model.fit_predict(Xs)
-    assert_cluster_labels_in_range(labels, n_samples, model.n_clusters)
-    assert_embedding(model.embedding_, n_samples, model.n_clusters, check_finite=True)
+    for Xs in sample_data:
+        model = estimator(n_clusters=n_clusters, engine=engine, batch_size=3, random_state=42)
+        n_samples = len(Xs[0])
+        labels = model.fit_predict(Xs)
+        assert_cluster_labels_in_range(labels, n_samples, model.n_clusters)
+        assert_embedding(model.embedding_, n_samples, model.n_clusters, check_finite=True)
 
 
 @pytest.mark.parametrize("engine", ENGINES)
-@pytest.mark.parametrize("Xs", sample_data)
-def test_multipass(Xs, engine):
+def test_multipass(engine):
     n_clusters = 2
-    model = estimator(n_clusters=n_clusters, engine=engine, num_passes=2, random_state=42)
-    n_samples = len(Xs[0])
-    labels = model.fit_predict(Xs)
-    assert_cluster_labels_in_range(labels, n_samples, model.n_clusters)
-    assert_embedding(model.embedding_, n_samples, model.n_clusters, check_finite=True)
+    for Xs in sample_data:
+        model = estimator(n_clusters=n_clusters, engine=engine, num_passes=2, random_state=42)
+        n_samples = len(Xs[0])
+        labels = model.fit_predict(Xs)
+        assert_cluster_labels_in_range(labels, n_samples, model.n_clusters)
+        assert_embedding(model.embedding_, n_samples, model.n_clusters, check_finite=True)
 
 
 if __name__ == "__main__":
