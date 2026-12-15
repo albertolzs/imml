@@ -57,7 +57,6 @@ Updates in this release:
   DataFrames with a non-default index; previously they returned the missing values unfilled.
 - |Fix| :class:`~imml.impute.JNMFImputer` with ``filling=True`` now works with numpy arrays.
 
-
 Version 0.7.0
 -------------
 October 30, 2026
