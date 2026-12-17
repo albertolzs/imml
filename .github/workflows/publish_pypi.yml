@@ -1,0 +1,144 @@
+name: Publish to PyPI
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "imml/__init__.py"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: publish-pypi
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Read version and check tag
+        id: version
+        run: |
+          python - <<'PY'
+          import ast
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          source = ast.parse(Path("imml/__init__.py").read_text())
+          version = next(
+              node.value.value
+              for node in source.body
+              if isinstance(node, ast.Assign)
+              and any(
+                  isinstance(target, ast.Name) and target.id == "__version__"
+                  for target in node.targets
+              )
+              and isinstance(node.value, ast.Constant)
+              and isinstance(node.value.value, str)
+          )
+          if not re.fullmatch(
+              r"\d+\.\d+\.\d+(?:(?:a|b|rc)\d+|\.post\d+|\.dev\d+)?",
+              version,
+          ):
+              raise SystemExit(f"Unsupported package version: {version!r}")
+
+          tag_exists = (
+              subprocess.run(
+                  ["git", "show-ref", "--verify", "--quiet", f"refs/tags/v{version}"]
+              ).returncode
+              == 0
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"version={version}\n")
+              output.write(f"publish={'false' if tag_exists else 'true'}\n")
+          PY
+
+      - name: Build distributions
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+
+      - name: Publish package to PyPI
+        if: steps.version.outputs.publish == 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+
+      - name: Wait for package to appear on PyPI
+        if: steps.version.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          python - <<'PY'
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+
+          url = f"https://pypi.org/pypi/imml/{os.environ['VERSION']}/json"
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen(url, timeout=10):
+                      print(f"Found imml {os.environ['VERSION']} on PyPI")
+                      break
+              except urllib.error.HTTPError as error:
+                  if error.code != 404:
+                      raise
+              except urllib.error.URLError:
+                  pass
+              if attempt == 29:
+                  raise SystemExit(f"imml {os.environ['VERSION']} did not appear on PyPI")
+              time.sleep(10)
+          PY
+
+      - name: Install published package and run smoke test
+        if: steps.version.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          python -m venv "${RUNNER_TEMP}/pypi-smoke"
+          "${RUNNER_TEMP}/pypi-smoke/bin/python" -m pip install --no-cache-dir "imml==${VERSION}"
+          cd "${RUNNER_TEMP}"
+          "${RUNNER_TEMP}/pypi-smoke/bin/python" - <<'PY'
+          import os
+          import imml
+          from imml.ampute import Amputer
+          from imml.cluster import NEMO
+          from imml.decomposition import MOFA
+
+          expected = os.environ["VERSION"]
+          assert imml.__version__ == expected, (
+              f"Expected imml {expected}, got {imml.__version__}"
+          )
+          import numpy as np
+          Xs = [np.random.random((10,5)) for i in range(3)]
+          transformed_Xs = MOFA().fit_transform(Xs)
+          labels = NEMO().fit_predict(Xs)
+          transformed_Xs = Amputer(p=0.8).fit_transform(Xs)
+          print(f"Installed imml {imml.__version__} from PyPI; smoke test passed")
+          PY
+
+      - name: Create and push version tag
+        if: steps.version.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "v${VERSION}" "${GITHUB_SHA}"
+          git push origin "v${VERSION}"
