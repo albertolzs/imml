@@ -1,0 +1,18 @@
+/* Fluidly expand the main content area to fill the remaining screen width */
+.wy-nav-content {
+    max-width: none !important;
+}
+
+/* Allow tables to stretch full width and wrap cell text cleanly */
+.wy-table-responsive {
+    overflow: visible !important;
+}
+
+.wy-table-responsive table {
+    width: 100%;
+}
+
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal !important;
+}

@@ -6,20 +6,19 @@ field in artificial intelligence.
 However, most algorithms assume fully observed data, an assumption that is often unrealistic in real-world scenarios.
 To address this gap, we have developed `iMML`, a Python package designed for multi-modal learning with incomplete data.
 
-.. image:: /figures/graph.png
-  :width: 700
-  :alt: Overview of iMML for multi-modal learning with incomplete data.
-.. centered::
-    **Overview of iMML for multi-modal learning with incomplete data**.
+.. figure:: /figures/graph.png
+   :width: 700
+   :align: center
+   :alt: Overview of iMML for multi-modal learning with incomplete data.
 
-`iMML` is designed primarily to address incomplete multi-modal learning, but it is equally applicable to fully
-observed multi-modal datasets. Missing data is supported at both the modality level and the individual observation
-(feature-value) level.
+   **Overview of iMML for multi-modal learning with incomplete data.**
 
 Key features
 ------------
 
-The key features of this package are:
+`iMML` is designed primarily to address incomplete multi-modal learning, but it is equally applicable to fully
+observed multi-modal datasets. Missing data is supported at both the modality level and the individual observation
+(feature-value) level. The key features of this package are:
 
 -   **Coverage**: More than 25 methods for integrating, processing, and analyzing incomplete multi-modal
     datasets implemented as a single, user-friendly interface.
@@ -79,6 +78,15 @@ leverage the `iMML` library for a wide range of machine learning tasks, such as:
 
     from imml.ampute import Amputer
     transformed_Xs = Amputer(p=0.8).fit_transform(Xs)
+
+Documentation
+-------------
+
+Documentation for `iMML is available at: https://imml.readthedocs.io. Here, you will find detailed information
+on installation, usage, tutorials and examples for each of the methods implemented in the library.
+
+This documentation is also available at: https://ocbe-uio-imml.docs7.io/, where you have an AI assistant that can
+help you use the framework and answer your questions.
 
 Free software
 -------------

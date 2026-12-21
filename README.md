@@ -22,6 +22,7 @@
   <a href="#Key-features"><b>Key features</b></a> &nbsp;·&nbsp;
   <a href="#Installation"><b>Installation</b></a> &nbsp;·&nbsp;
   <a href="#Usage"><b>Usage</b></a> &nbsp;·&nbsp;
+  <a href="#Documentation"><b>Documentation</b></a> &nbsp;·&nbsp;
   <a href="#Free-software"><b>Free software</b></a> &nbsp;·&nbsp;
   <a href="#Contribute"><b>Contribute</b></a> &nbsp;·&nbsp;
   <a href="#Help-us-grow"><b>Help us</b></a> &nbsp;·&nbsp;
@@ -41,11 +42,10 @@ To address this gap, we have developed *iMML*, a Python package designed for mul
 ![Overview of iMML for multi-modal learning with incomplete data](https://raw.githubusercontent.com/ocbe-uio/imml/refs/heads/main/docs/figures/graph.png)
 <p align="center"><strong>Overview of iMML for multi-modal learning with incomplete data.</strong></p>
 
-iMML is designed primarily to address incomplete multi-modal learning, but it is equally applicable to fully observed multi-modal datasets. Missing data is supported at both the modality level and the individual observation (feature-value) level.
-
 Key features
 ------------
 
+iMML is designed primarily to address incomplete multi-modal learning, but it is equally applicable to fully observed multi-modal datasets. Missing data is supported at both the modality level and the individual observation (feature-value) level.
 The key features of this package are:
 
 -   **Coverage**: More than 25 methods for integrating, processing, and analyzing incomplete multi-modal 
@@ -107,6 +107,15 @@ labels = NEMO().fit_predict(Xs)
 from imml.ampute import Amputer
 transformed_Xs = Amputer(p=0.8).fit_transform(Xs)
 ```
+
+Documentation
+-------------
+
+Documentation for *iMML* is available at: https://imml.readthedocs.io. Here, you will find detailed information 
+on installation, usage, tutorials and examples for each of the methods implemented in the library.
+
+This documentation is also available at: https://ocbe-uio-imml.docs7.io/, where you have an AI assistant that can 
+help you use the framework and answer your questions.
 
 Free software
 -------------

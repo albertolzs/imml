@@ -92,6 +92,10 @@ templates_path = ["_templates"]
 html_static_path = ["_static"]
 modindex_common_prefix = [f"{project}."]
 
+html_css_files = [
+    'custom.css',
+]
+
 pygments_style = "sphinx"
 smartquotes = False
 
