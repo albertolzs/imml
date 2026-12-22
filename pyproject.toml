@@ -60,6 +60,7 @@ r = [
     "rpy2>=3.5.14",
 ]
 deep = [
+    "torch<2.16",
     "lightning>=2.2",
     "transformers>=4.51.3",
     "torch_geometric>=2.6.1",
@@ -67,6 +68,7 @@ deep = [
 ]
 docs = [
 #    deep
+    "torch<2.16",
     "lightning>=2.2",
     "transformers>=4.51.3",
 #    tutorials

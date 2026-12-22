@@ -9,7 +9,7 @@
       {
         "group": "Start here",
         "pages": [
-          "index",
+          "docs7/index",
           "docs7/main/overview",
           "docs7/main/installation",
           "docs7/main/alg_guidelines"
